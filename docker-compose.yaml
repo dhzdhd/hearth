@@ -612,6 +612,14 @@ services:
       - grafana_data:/backup/grafana:ro
     restart: unless-stopped
 
+  # Discord bot
+  sentinel:
+    container_name: sentinel
+    image: ghcr.io/dhzdhd/sentinel:latest
+    environment:
+      - DISCORD_TOKEN=${DISCORD_BOT_TOKEN}
+    restart: unless-stopped
+
 volumes:
   db_postgres:
   db_mysql:
