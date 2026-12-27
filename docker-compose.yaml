@@ -618,6 +618,8 @@ services:
     image: ghcr.io/dhzdhd/sentinel:latest
     environment:
       - DISCORD_TOKEN=${DISCORD_BOT_TOKEN}
+    networks:
+      - proxy
     restart: unless-stopped
 
 volumes:
